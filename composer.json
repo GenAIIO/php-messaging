@@ -1,0 +1,34 @@
+{
+    "name": "genai/messaging",
+    "version": "1.0.0",
+    "description": "Provider-agnostic messaging front (the third twin of genai/web and genai/console): the Producer/Consumer/MessageEvent contracts, a #[MessageHandler] attribute, a build-time MessageHandlerProcessor that compiles consumers.php, and a PHP 5.3-safe Worker runner that dispatches to handler beans. Ships NO broker — each app registers its own Consumer/Producer (Kafka, Pdo, SQS, ...). Shares the same compiled container as the web and CLI fronts.",
+    "type": "library",
+    "license": "MIT",
+    "repositories": [
+        { "type": "path", "url": "../php-container" },
+        { "type": "path", "url": "../php-attribute" },
+        { "type": "path", "url": "../php-di" },
+        { "type": "path", "url": "../php-property" },
+        { "type": "path", "url": "../php-boot" }
+    ],
+    "require": {
+        "php": ">=5.3.0",
+        "genai/container": "*",
+        "genai/boot": "*"
+    },
+    "suggest": {
+        "genai/attribute": "PHP 8 build-time #[MessageHandler] scanning via GenAI\\Messaging\\Processor\\MessageHandlerProcessor.",
+        "genai/di": "#[MessageHandler] extends GenAI\\Di\\Component so the di processor registers handlers as beans."
+    },
+    "extra": {
+        "genai": {
+            "processors": ["GenAI\\Messaging\\Processor\\MessageHandlerProcessor"],
+            "autoconfig": ["GenAI\\Messaging\\MessagingAutoConfig"]
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "GenAI\\Messaging\\": "src/"
+        }
+    }
+}
